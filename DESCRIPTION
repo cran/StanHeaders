@@ -1,6 +1,6 @@
 Package: StanHeaders
 Title: C++ Header Files for Stan
-Version: 2.39.1
+Version: 2.39.1.1
 Authors@R: c(person("Ben",family="Goodrich", email="benjamin.goodrich@columbia.edu", role=c('cre','aut')),
              person("Joshua", "Pritikin", role = "ctb"),
              person("Andrew", "Gelman", role = "aut"),
@@ -46,7 +46,6 @@ Encoding: UTF-8
 RoxygenNote: 7.1.2
 Config/build/compilation-database: true
 NeedsCompilation: yes
-Packaged: 2026-09-01 13:37:43 UTC; bgoodri
 Author: Ben Goodrich [cre, aut],
   Joshua Pritikin [ctb],
   Andrew Gelman [aut],
@@ -77,4 +76,6 @@ Author: Ben Goodrich [cre, aut],
   Southern Methodist University [cph] (CVODES)
 Maintainer: Ben Goodrich <benjamin.goodrich@columbia.edu>
 Repository: CRAN
-Date/Publication: 2026-09-02 12:10:09 UTC
+ddDate/Publication: 2026-09-02 12:10:09 UTC
+Packaged: 2026-11-02 15:21:33 UTC; ripley
+Date/Publication: 2026-11-03 07:53:34 UTC

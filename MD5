@@ -1,4 +1,4 @@
-6f674443a83358d2ee28309c233f2f63 *DESCRIPTION
+2b2bcacb90c0e3b35e8bb15f535dcf73 *DESCRIPTION
 e9654ca8e0359948dffe0bb36f0c0f43 *LICENSE
 c154f76504a2c135d15e3a5a519e6034 *NAMESPACE
 ffeb31e0f7cf892515541175a97523a1 *R/Flags.R
@@ -1821,7 +1821,7 @@ ae87808efd01506d8ce38923853d68b2 *inst/include/stan/math/rev/constraint/sum_to_z
 6ec3183908007549863545ca5064ff6c *inst/include/stan/math/rev/constraint/ub_constrain.hpp
 49da1caf278c16d9b89a44667f5414cd *inst/include/stan/math/rev/constraint/unit_vector_constrain.hpp
 3aca80b163f911d8c675dcf6df133b7f *inst/include/stan/math/rev/core.hpp
-bb711c1dde0e3a09639e7573f4a94148 *inst/include/stan/math/rev/core/Eigen_NumTraits.hpp
+9103edc285b79480665df308428cfe22 *inst/include/stan/math/rev/core/Eigen_NumTraits.hpp
 1f70a6f3552b47e485066b4ded449ea6 *inst/include/stan/math/rev/core/accumulate_adjoints.hpp
 89489d3b6596201974b52cf855c4ce8e *inst/include/stan/math/rev/core/arena_allocator.hpp
 f61b4a53f9a4113bfe0d9c6479ebe955 *inst/include/stan/math/rev/core/arena_matrix.hpp
