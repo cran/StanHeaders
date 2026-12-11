@@ -18,7 +18,7 @@ Sys.setenv(USE_CXX17 = "1")
 set.seed(12345)
 
 ## -------------------------------------------------------------------------------------------------
-example(stanFunction, package = "StanHeaders", run.dontrun = TRUE)
+example(stanFunction, package = "StanHeaders", run.dontrun = .Platform$OS.type != "windows")
 
 ## ----echo = FALSE, warning = FALSE, class.output="scroll-100"-------------------------------------
 if (length(functions) %% 2 == 1) {

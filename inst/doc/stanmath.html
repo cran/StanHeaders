@@ -12,7 +12,7 @@
 
 <meta name="author" content="Stan Development Team" />
 
-<meta name="date" content="2026-09-01" />
+<meta name="date" content="2026-12-10" />
 
 <title>Using the Stan Math C++ Library</title>
 
@@ -50,8 +50,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -340,7 +341,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Using the Stan Math C++ Library</h1>
 <h4 class="author">Stan Development Team</h4>
-<h4 class="date">2026-09-01</h4>
+<h4 class="date">2026-12-10</h4>
 
 
 
@@ -376,7 +377,7 @@ R</h1>
 <p>The only exposed R function in the in the
 <strong>StanHeaders</strong> package is <code>stanFunction</code>, which
 can be used to call most functions in the Stan Math Library.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">example</span>(stanFunction, <span class="at">package =</span> <span class="st">&quot;StanHeaders&quot;</span>, <span class="at">run.dontrun =</span> <span class="cn">TRUE</span>)</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">example</span>(stanFunction, <span class="at">package =</span> <span class="st">&quot;StanHeaders&quot;</span>, <span class="at">run.dontrun =</span> .Platform<span class="sc">$</span>OS.type <span class="sc">!=</span> <span class="st">&quot;windows&quot;</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; stnFnc&gt;   files &lt;- dir(system.file(&quot;include&quot;, &quot;stan&quot;, &quot;math&quot;, &quot;prim&quot;,</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; stnFnc+                            package = &quot;StanHeaders&quot;), </span></span>
@@ -1028,7 +1029,7 @@ finding the optimum, which is done using the R function
 <span id="cb7-61"><a href="#cb7-61" tabindex="-1"></a>  <span class="kw">operator</span><span class="op">()(</span><span class="at">const</span> Eigen<span class="op">::</span>Matrix<span class="op">&lt;</span>T0<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">,</span> <span class="dv">1</span><span class="op">&gt;&amp;</span> x<span class="op">,</span></span>
 <span id="cb7-62"><a href="#cb7-62" tabindex="-1"></a>             <span class="at">const</span> Eigen<span class="op">::</span>Matrix<span class="op">&lt;</span>T1<span class="op">,</span> Eigen<span class="op">::</span>Dynamic<span class="op">,</span> <span class="dv">1</span><span class="op">&gt;&amp;</span> theta<span class="op">,</span></span>
 <span id="cb7-63"><a href="#cb7-63" tabindex="-1"></a>             <span class="at">const</span> <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;&amp;</span> x_r<span class="op">,</span> <span class="at">const</span> <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;&amp;</span> x_i<span class="op">,</span></span>
-<span id="cb7-64"><a href="#cb7-64" tabindex="-1"></a>             <span class="bu">std::</span>ostream<span class="op">*</span> <span class="va">pstream__</span><span class="op">)</span> <span class="at">const</span> <span class="op">{</span></span>
+<span id="cb7-64"><a href="#cb7-64" tabindex="-1"></a>             <span class="bu">std::</span>ostream<span class="op">*</span> pstream__<span class="op">)</span> <span class="at">const</span> <span class="op">{</span></span>
 <span id="cb7-65"><a href="#cb7-65" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> stan<span class="op">::</span>math<span class="op">::</span>to_vector<span class="op">(</span>x_r<span class="op">));</span></span>
 <span id="cb7-66"><a href="#cb7-66" tabindex="-1"></a>  <span class="op">}</span></span>
 <span id="cb7-67"><a href="#cb7-67" tabindex="-1"></a><span class="op">};</span></span>
@@ -1138,7 +1139,7 @@ environment using the <code>sourceCpp</code> function in the
 <p>First, we numerically integrate the Cauchy PDF over its interquartile
 range — which has an area of <span class="math inline">\(\frac{1}{2}\)</span> — that we then double to
 verify that it is almost within machine precision of <span class="math inline">\(1\)</span>.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="dv">1</span>, <span class="fu">Cauchy</span>(<span class="fu">rexp</span>(<span class="dv">1</span>)), <span class="at">tol =</span> <span class="fl">1e-15</span>)</span>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="dv">1</span>, <span class="fu">Cauchy</span>(<span class="fu">rexp</span>(<span class="dv">1</span>)), <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">15</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>Next, we consider the system of differential equations <span class="math display">\[\frac{d}{dt}\mathbf{y} =
 \mathbf{A}\mathbf{y}\]</span> where <span class="math inline">\(\mathbf{A}\)</span> is a square matrix such as
@@ -1157,9 +1158,9 @@ solution and the numerical one, and the stiff version does produce
 somewhat better accuracy in this case.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="fu">runif</span>(<span class="dv">1</span>)), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">2</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="fu">nonstiff</span>(A, y0), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">tol =</span> <span class="fl">1e-5</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">all.equal</span>(<span class="fu">nonstiff</span>(A, y0), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">5</span>)</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">all.equal</span>(   <span class="fu">stiff</span>(A, y0), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">tol =</span> <span class="fl">1e-8</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">all.equal</span>(   <span class="fu">stiff</span>(A, y0), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>)</span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
 <div id="parellelization" class="section level1">
@@ -1245,7 +1246,7 @@ a prime number.</p>
 recursively-partitioned data in parallel. The Probability Mass Function
 (PMF) of the logarithmic distribution is</p>
 <p><span class="math display">\[\Pr\left(x = k \mid p\right) =
-\frac{p^k}{-k\ln\left(1 - p\right)} \]</span> for a positive integer
+\frac{p^k}{-k\ln\left(1 - p\right)}\]</span> for a positive integer
 <span class="math inline">\(k\)</span> and <span class="math inline">\(0
 &lt; p &lt; 1\)</span>. To verify that this PMF sums to <span class="math inline">\(1\)</span> over the natural numbers, we could
 accumulate it for a large finite number of terms, but would like to do
@@ -1397,7 +1398,7 @@ directory:</p>
 <span id="cb18-19"><a href="#cb18-19" tabindex="-1"></a>                                             <span class="at">package =</span> <span class="st">&quot;StanHeaders&quot;</span>, <span class="at">mustWork =</span> <span class="cn">TRUE</span>)))</span>
 <span id="cb18-20"><a href="#cb18-20" tabindex="-1"></a><span class="fu">sourceCpp</span>(tf)</span>
 <span id="cb18-21"><a href="#cb18-21" tabindex="-1"></a>sparselm_stan</span>
-<span id="cb18-22"><a href="#cb18-22" tabindex="-1"></a><span class="co">#&gt; C++ class &#39;sparselm_stan&#39; &lt;0x615621b653c0&gt;</span></span>
+<span id="cb18-22"><a href="#cb18-22" tabindex="-1"></a><span class="co">#&gt; C++ class &#39;sparselm_stan&#39; &lt;0x59d14c51a340&gt;</span></span>
 <span id="cb18-23"><a href="#cb18-23" tabindex="-1"></a><span class="co">#&gt; Constructors:</span></span>
 <span id="cb18-24"><a href="#cb18-24" tabindex="-1"></a><span class="co">#&gt;     sparselm_stan(Eigen::Map&lt;Eigen::SparseMatrix&lt;double, 0, int&gt;, 0, Eigen::Stride&lt;0, 0&gt; &gt;, Eigen::Matrix&lt;double, -1, 1, 0, -1, 1&gt;)</span></span>
 <span id="cb18-25"><a href="#cb18-25" tabindex="-1"></a><span class="co">#&gt; </span></span>

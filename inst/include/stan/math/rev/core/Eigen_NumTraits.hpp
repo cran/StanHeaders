@@ -56,15 +56,10 @@ struct NumTraits<stan::math::var> : GenericNumTraits<stan::math::var> {
      */
     IsSigned = 1,
 
-    // CRAN fix 2026-11-01
     /**
-     * stan::math::var does not require initialization prior to Eigen 5.
+     * stan::math::var does require initialization.
      */
-    #if EIGEN_VERSION_AT_LEAST(3, 5, 0)
     RequireInitialization = 1,
-#else
-    RequireInitialization = 0,
-#endif
 
     /**
      * Twice the cost of copying a double.

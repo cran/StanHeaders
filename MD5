@@ -1,4 +1,4 @@
-2b2bcacb90c0e3b35e8bb15f535dcf73 *DESCRIPTION
+224fdee746c1276ba105a2622961dba6 *DESCRIPTION
 e9654ca8e0359948dffe0bb36f0c0f43 *LICENSE
 c154f76504a2c135d15e3a5a519e6034 *NAMESPACE
 ffeb31e0f7cf892515541175a97523a1 *R/Flags.R
@@ -6,9 +6,9 @@ aa65dae20e41975f9a2fe4c9d512b721 *R/stanFunction.R
 86b830b33d9e620df7b3d5e5ead64c8b *build/vignette.rds
 c34ecf0a899536555d3179c8ea6b5336 *inst/CITATION
 ddfb7fe84a5f61eaec00c645f5a5c905 *inst/doc/sparselm_stan.hpp
-bd4d01db136f8c0d0fa8fd3e348359bb *inst/doc/stanmath.R
-33c9e17d63127207e090c353b627fc98 *inst/doc/stanmath.Rmd
-dc4f928cee439ea0de50adea2d68c5b9 *inst/doc/stanmath.html
+6c3e34a9640d240950665e6566cf4d5d *inst/doc/stanmath.R
+a369330a87899234c504c20f13e2fe2f *inst/doc/stanmath.Rmd
+58c8bdca94ef40fc2440dd9ebb640e0f *inst/doc/stanmath.html
 de4af08eaf10fb0e2af7e7eb9f8b09e0 *inst/include/cvodes/cvodes.h
 cb59c489739b54654b08e559cf2fc55a *inst/include/cvodes/cvodes_bandpre.h
 4bd02b30179012ac4c2ca5f9b9468ec8 *inst/include/cvodes/cvodes_bbdpre.h
@@ -43,6 +43,7 @@ e31e23b6cb209abe7d64b8ee6343d906 *inst/include/nvector/nvector_raja.h
 2f4a8067306458e6dd93b32d1546e932 *inst/include/nvector/nvector_trilinos.h
 53a1bbf89328c0cc5a6be785c9af8616 *inst/include/nvector/trilinos/SundialsTpetraVectorInterface.hpp
 f050ca5e350ab92a3b11aa09eb5c104e *inst/include/nvector/trilinos/SundialsTpetraVectorKernels.hpp
+983804181324812d802a07c9d4f2b20a *inst/include/overrides/Eigen_NumTraits.hpp
 5bcc92a4e3d10728b2c991db269e14aa *inst/include/overrides/bfgs.hpp
 13da372785f015e557883be08ad610dd *inst/include/overrides/create_rng.hpp
 2a0e71a75cba0f895b8ec0154d2ab54e *inst/include/overrides/eigen_plugins.h
@@ -1821,7 +1822,7 @@ ae87808efd01506d8ce38923853d68b2 *inst/include/stan/math/rev/constraint/sum_to_z
 6ec3183908007549863545ca5064ff6c *inst/include/stan/math/rev/constraint/ub_constrain.hpp
 49da1caf278c16d9b89a44667f5414cd *inst/include/stan/math/rev/constraint/unit_vector_constrain.hpp
 3aca80b163f911d8c675dcf6df133b7f *inst/include/stan/math/rev/core.hpp
-9103edc285b79480665df308428cfe22 *inst/include/stan/math/rev/core/Eigen_NumTraits.hpp
+983804181324812d802a07c9d4f2b20a *inst/include/stan/math/rev/core/Eigen_NumTraits.hpp
 1f70a6f3552b47e485066b4ded449ea6 *inst/include/stan/math/rev/core/accumulate_adjoints.hpp
 89489d3b6596201974b52cf855c4ce8e *inst/include/stan/math/rev/core/arena_allocator.hpp
 f61b4a53f9a4113bfe0d9c6479ebe955 *inst/include/stan/math/rev/core/arena_matrix.hpp
@@ -2388,4 +2389,4 @@ cf826bb870e4cd15fd7498f3ca341557 *src/sunmemory/hip/sundials_hip_memory.hip.cpp
 f4cdda8684c52d93a30ac82b560188b5 *src/sunnonlinsol/newton/sunnonlinsol_newton.c
 e9a381acb82a4063c81a6409e48dc691 *src/sunnonlinsol/petscsnes/sunnonlinsol_petscsnes.c
 ddfb7fe84a5f61eaec00c645f5a5c905 *vignettes/sparselm_stan.hpp
-33c9e17d63127207e090c353b627fc98 *vignettes/stanmath.Rmd
+a369330a87899234c504c20f13e2fe2f *vignettes/stanmath.Rmd

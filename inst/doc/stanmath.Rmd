@@ -64,7 +64,7 @@ The only exposed R function in the in the **StanHeaders** package is `stanFuncti
 can be used to call most functions in the Stan Math Library.
 
 ```{r}
-example(stanFunction, package = "StanHeaders", run.dontrun = TRUE)
+example(stanFunction, package = "StanHeaders", run.dontrun = .Platform$OS.type != "windows")
 ```
 ```{css, echo=FALSE}
 .scroll-100 {
